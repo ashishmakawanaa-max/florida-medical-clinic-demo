@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florida Medical Clinic | Top-Rated Primary & Specialty Care in Florida</title>
+    <meta name="description" content="Compassionate, board-certified medical care in Florida. Specializing in primary care, internal medicine, and chronic disease management. Same-day appointments available.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #0284c7; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .active-link::after { width: 100%; }
+        .service-card:hover { transform: translateY(-5px); transition: transform 0.3s ease; }
+        .section-transition { display: none; }
+        .section-transition.active { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        details summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 leading-relaxed">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
+                <div class="bg-sky-600 p-2 rounded-lg text-white">
+                    <i data-lucide="cross"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-800 tracking-tight leading-none">Florida<br><span class="text-sky-600 font-semibold text-base uppercase tracking-wider">Medical Clinic</span></span>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
+                <a href="#" onclick="showPage('home')" class="nav-link">Home</a>
+                <a href="#" onclick="showPage('services')" class="nav-link">Services</a>
+                <a href="#" onclick="showPage('about')" class="nav-link">About Us</a>
+                <a href="#" onclick="showPage('resources')" class="nav-link">Patient Resources</a>
+                <a href="#" onclick="showPage('contact')" class="bg-sky-600 text-white px-6 py-2.5 rounded-full hover:bg-sky-700 transition shadow-lg shadow-sky-600/20">Book Appointment</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-slate-600" id="mobileMenuBtn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-white z-[60] flex flex-col items-center justify-center space-y-8 text-2xl font-semibold transform translate-x-full transition-transform duration-300 md:hidden">
+        <button class="absolute top-8 right-8" id="closeMenuBtn"><i data-lucide="x" class="w-8 h-8"></i></button>
+        <a href="#" onclick="showPage('home')" class="mobile-nav-link">Home</a>
+        <a href="#" onclick="showPage('services')" class="mobile-nav-link">Services</a>
+        <a href="#" onclick="showPage('about')" class="mobile-nav-link">About Us</a>
+        <a href="#" onclick="showPage('resources')" class="mobile-nav-link">Patient Resources</a>
+        <a href="#" onclick="showPage('contact')" class="bg-sky-600 text-white px-8 py-3 rounded-full">Book Appointment</a>
+    </div>
+
+    <main>
+        <!-- PAGE: HOME -->
+        <section id="home-page" class="section-transition active">
+            <!-- Hero -->
+            <div class="hero-gradient pt-20 pb-24 md:pt-32 md:pb-40">
+                <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 bg-sky-100 text-sky-700 px-3 py-1 rounded-full text-sm font-semibold mb-6">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span>Accepting New Patients</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-[1.1] mb-6">
+                            Expert Medical Care <br><span class="text-sky-600">Centered Around You.</span>
+                        </h1>
+                        <p class="text-lg text-slate-600 mb-8 max-w-lg">
+                            Experience healthcare as it should be. At Florida Medical Clinic, we combine board-certified expertise with a compassionate, patient-first approach to keep you and your family thriving.
+                        </p>
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                            <button onclick="showPage('contact')" class="bg-sky-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-sky-700 transition shadow-xl shadow-sky-600/30 flex items-center justify-center">
+                                Book Now <i data-lucide="calendar" class="ml-2 w-5 h-5"></i>
+                            </button>
+                            <button onclick="showPage('services')" class="bg-white text-slate-700 px-8 py-4 rounded-xl font-bold text-lg border border-slate-200 hover:border-sky-300 transition flex items-center justify-center">
+                                View Services
+                            </button>
+                        </div>
+                        <div class="mt-12 flex items-center space-x-6 text-sm text-slate-500">
+                            <div class="flex items-center"><i data-lucide="star" class="w-4 h-4 text-yellow-400 mr-1 fill-yellow-400"></i> 4.9/5 Rating</div>
+                            <div class="flex items-center"><i data-lucide="clock" class="w-4 h-4 mr-1"></i> Same-Day Visits</div>
+                            <div class="flex items-center"><i data-lucide="shield-check" class="w-4 h-4 mr-1"></i> HIPAA Compliant</div>
+                        </div>
+                    </div>
+                    <div class="relative hidden md:block">
+                        <div class="absolute -top-4 -left-4 w-72 h-72 bg-sky-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-pulse"></div>
+                        <div class="absolute -bottom-8 -right-8 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-pulse transition-delay-2000"></div>
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800" alt="Medical Professional" class="relative rounded-3xl shadow-2xl border-4 border-white object-cover aspect-[4/5] w-full">
+                        <div class="absolute bottom-6 -left-12 glass-card p-6 rounded-2xl shadow-xl max-w-xs">
+                            <div class="flex items-center space-x-4">
+                                <div class="bg-sky-100 p-3 rounded-full text-sky-600"><i data-lucide="users"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold">10,000+</p>
+                                    <p class="text-xs text-slate-500">Patients Treated in Florida</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefits -->
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-4 text-center mb-16">
+                    <h2 class="text-3xl font-bold mb-4">Why Florida Medical Clinic?</h2>
+                    <div class="w-20 h-1.5 bg-sky-600 mx-auto rounded-full"></div>
+                </div>
+                <div class="container mx-auto px-4 grid md:grid-cols-4 gap-8">
+                    <div class="p-8 rounded-2xl bg-slate-50 hover:bg-sky-50 transition duration-300 group text-center">
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-6 text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Board Certified</h3>
+                        <p class="text-slate-600">Highly qualified physicians with years of clinical excellence in Florida.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 hover:bg-sky-50 transition duration-300 group text-center">
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-6 text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Minimal Wait Times</h3>
+                        <p class="text-slate-600">We respect your time. Streamlined check-ins and efficient scheduling.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 hover:bg-sky-50 transition duration-300 group text-center">
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-6 text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition">
+                            <i data-lucide="credit-card"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Insurance Friendly</h3>
+                        <p class="text-slate-600">In-network with major Florida providers to keep your care affordable.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 hover:bg-sky-50 transition duration-300 group text-center">
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-6 text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Same-Day Care</h3>
+                        <p class="text-slate-600">Urgent health concerns can't wait. We offer same-day walk-in slots.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-24 bg-slate-900 text-white overflow-hidden">
+                <div class="container mx-auto px-4">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">Patients Choose Us</h2>
+                            <p class="text-slate-400 max-w-md">Real stories from our Florida community about the care they received.</p>
+                        </div>
+                        <div class="hidden md:flex space-x-4 mt-8 md:mt-0">
+                            <button class="w-12 h-12 border border-slate-700 rounded-full flex items-center justify-center hover:bg-slate-800 transition"><i data-lucide="chevron-left"></i></button>
+                            <button class="w-12 h-12 border border-slate-700 rounded-full flex items-center justify-center hover:bg-slate-800 transition"><i data-lucide="chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700">
+                            <div class="flex text-yellow-400 mb-6">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <p class="text-lg italic mb-6">"Finally, a clinic where I don't feel like just a number. The doctor spent time explaining my treatment options clearly."</p>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-sky-600 rounded-full flex items-center justify-center font-bold">SJ</div>
+                                <div>
+                                    <p class="font-bold text-white">Sarah Jenkins</p>
+                                    <p class="text-sm text-slate-400">Primary Care Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700">
+                            <div class="flex text-yellow-400 mb-6">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <p class="text-lg italic mb-6">"The same-day appointment was a lifesaver when I caught a severe sinus infection. The office is modern and clean."</p>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-sky-600 rounded-full flex items-center justify-center font-bold">MR</div>
+                                <div>
+                                    <p class="font-bold text-white">Michael Rodriguez</p>
+                                    <p class="text-sm text-slate-400">Internal Medicine Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700">
+                            <div class="flex text-yellow-400 mb-6">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <p class="text-lg italic mb-6">"Managing my chronic hypertension has never been easier. The portal is great for seeing my test results instantly."</p>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-sky-600 rounded-full flex items-center justify-center font-bold">LW</div>
+                                <div>
+                                    <p class="font-bold text-white">Linda Wright</p>
+                                    <p class="text-sm text-slate-400">Chronic Care Management</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQs -->
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-4 max-w-3xl">
+                    <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+                    <div class="space-y-4">
+                        <details class="group border border-slate-200 rounded-2xl p-6">
+                            <summary class="flex justify-between items-center cursor-pointer font-bold list-none">
+                                Are you accepting new patients?
+                                <span class="group-open:rotate-180 transition-transform"><i data-lucide="chevron-down"></i></span>
+                            </summary>
+                            <p class="mt-4 text-slate-600">Yes! We are currently accepting new adult and senior patients. You can book your first visit through our website or by calling our office directly.</p>
+                        </details>
+                        <details class="group border border-slate-200 rounded-2xl p-6">
+                            <summary class="flex justify-between items-center cursor-pointer font-bold list-none">
+                                What insurances do you accept?
+                                <span class="group-open:rotate-180 transition-transform"><i data-lucide="chevron-down"></i></span>
+                            </summary>
+                            <p class="mt-4 text-slate-600">We accept most major insurance plans, including Medicare, Blue Cross Blue Shield, UnitedHealthcare, Aetna, and Cigna. Please contact us to verify your specific plan.</p>
+                        </details>
+                        <details class="group border border-slate-200 rounded-2xl p-6">
+                            <summary class="flex justify-between items-center cursor-pointer font-bold list-none">
+                                Can I get a same-day appointment?
+                                <span class="group-open:rotate-180 transition-transform"><i data-lucide="chevron-down"></i></span>
+                            </summary>
+                            <p class="mt-4 text-slate-600">Absolutely. We reserve specific time slots every day for acute illnesses and urgent needs. Call us first thing in the morning for the best availability.</p>
+                        </details>
+                        <details class="group border border-slate-200 rounded-2xl p-6">
+                            <summary class="flex justify-between items-center cursor-pointer font-bold list-none">
+                                Do you offer virtual (Telehealth) visits?
+                                <span class="group-open:rotate-180 transition-transform"><i data-lucide="chevron-down"></i></span>
+                            </summary>
+                            <p class="mt-4 text-slate-600">Yes, many of our primary care and follow-up consultations can be handled through our secure, HIPAA-compliant telehealth platform from the comfort of your home.</p>
+                        </details>
+                        <details class="group border border-slate-200 rounded-2xl p-6">
+                            <summary class="flex justify-between items-center cursor-pointer font-bold list-none">
+                                How can I access my medical records?
+                                <span class="group-open:rotate-180 transition-transform"><i data-lucide="chevron-down"></i></span>
+                            </summary>
+                            <p class="mt-4 text-slate-600">Our Patient Portal allows you to 
